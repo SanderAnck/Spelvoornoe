@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <!-- Geen zoomen, volledig scherm tot in de hoeken (iPhone met notch) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Noé speelt">
+  <meta name="theme-color" content="#fbeee4">
+  <meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+  <meta name="referrer" content="no-referrer">
+  <title>Noé speelt</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/spellen.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- STARTSCHERM: zes grote tegels -->
+    <section id="scherm-start" class="scherm">
+      <header class="kop">
+        <div class="sterpot" aria-label="sterren">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L62 36 L94 38 L69 59 L77 91 L50 73 L23 91 L31 59 L6 38 L38 36Z" fill="#ffd25e" stroke="#f0b53a" stroke-width="5" stroke-linejoin="round"/><circle cx="41" cy="52" r="4" fill="#5b4a3a"/><circle cx="59" cy="52" r="4" fill="#5b4a3a"/><path d="M42 63 Q50 70 58 63" stroke="#5b4a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+          <span id="sterren-aantal">0</span>
+        </div>
+      </header>
+      <div id="tegels" class="tegels"></div>
+    </section>
+
+    <!-- SPELSCHERM: hier tekent elk spel zichzelf -->
+    <section id="scherm-spel" class="scherm">
+      <div id="spel-inhoud"></div>
+      <button class="knop-huis" aria-label="naar huis">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M18 50 L50 20 L82 50" fill="none" stroke="#e47d6b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27 46 V80 a4 4 0 0 0 4 4 H69 a4 4 0 0 0 4 -4 V46 L50 26Z" fill="#ffb4a2"/>
+          <path d="M43 84 V64 a7 7 0 0 1 14 0 V84Z" fill="#b5654f"/>
+          <circle cx="50" cy="48" r="6" fill="#fff5c9"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- SLAAPSCHERM: speeltijd is om -->
+    <section id="scherm-slaap" class="scherm">
+      <div class="slaap-sterren" aria-hidden="true"></div>
+      <div class="slaap-maan" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="108" r="92" fill="#fff6c8" opacity=".10"/>
+          <circle cx="100" cy="108" r="66" fill="#ffe9a0"/>
+          <circle cx="78" cy="92" r="9" fill="#f6dc8a"/><circle cx="128" cy="138" r="7" fill="#f6dc8a"/><circle cx="134" cy="96" r="5" fill="#f6dc8a"/>
+          <path d="M66 112 Q76 121 86 112" stroke="#8a7550" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M114 112 Q124 121 134 112" stroke="#8a7550" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="66" cy="132" r="8" fill="#ffb7a8" opacity=".6"/><circle cx="134" cy="132" r="8" fill="#ffb7a8" opacity=".6"/>
+          <path d="M90 140 Q100 148 110 140" stroke="#8a7550" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- slaapmutsje -->
+          <path d="M44 74 Q70 18 124 34 Q156 44 172 70 Q150 56 140 66 Q100 46 44 74Z" fill="#a9b8f0"/>
+          <path d="M42 76 Q100 46 158 76" stroke="#c9d3f7" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <circle cx="174" cy="74" r="11" fill="#fff"/>
+        </svg>
+        <div class="zzz"><span>z</span><span>z</span><span>z</span></div>
+      </div>
+      <p class="slaap-tekst">Tijd om te stoppen</p>
+    </section>
+
+  </div>
+
+  <!-- Verborgen ouder-tandwiel: 3 seconden ingedrukt houden -->
+  <button id="tandwiel" class="tandwiel" aria-label="ouders">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="ring" cx="24" cy="24" r="22" fill="none" stroke="#7a6a8a" stroke-width="3"/>
+      <path fill="#7a6a8a" d="M24 14.5l1.6 2.8 3.1-.9.4 3.2 3.1.9-.9 3.1 2.8 1.6-2.8 1.6.9 3.1-3.1.9-.4 3.2-3.1-.9-1.6 2.8-1.6-2.8-3.1.9-.4-3.2-3.1-.9.9-3.1-2.8-1.6 2.8-1.6-.9-3.1 3.1-.9.4-3.2 3.1.9z"/>
+      <circle cx="24" cy="24" r="3.6" fill="#fbeee4"/>
+    </svg>
+  </button>
+
+  <!-- Draai de telefoon rechtop (alleen portret) -->
+  <div id="draai-overlay" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <rect x="70" y="30" width="60" height="110" rx="12" fill="#fff" stroke="#7a6a8a" stroke-width="6"/>
+      <circle cx="100" cy="126" r="5" fill="#7a6a8a"/>
+      <path d="M150 90 A55 55 0 0 1 100 165" fill="none" stroke="#e47d6b" stroke-width="7" stroke-linecap="round"/>
+      <path d="M92 152 L100 166 L114 160" fill="none" stroke="#e47d6b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Scripts: geen externe bestanden, alles lokaal -->
+  <script src="js/kern.js"></script>
+  <script src="js/geluid.js"></script>
+  <script src="js/effecten.js"></script>
+  <script src="games/ijspaleis.js"></script>
+  <script src="games/prinsessenkasteel.js"></script>
+  <script src="games/zangpodium.js"></script>
+  <script src="games/knuffelbos.js"></script>
+  <script src="games/vormenland.js"></script>
+  <script src="games/hondenpark.js"></script>
+  <script src="js/ouderslot.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

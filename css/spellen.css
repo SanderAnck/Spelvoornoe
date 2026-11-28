@@ -1,0 +1,202 @@
+/* ==========================================================
+   Stijlen per spel
+   ========================================================== */
+
+/* Gedeeld: achtergrond-SVG vult het hele spelscherm */
+.ij-achter, .pk-achter, .zp-achter, .kb-achter, .vl-achter, .hp-achter {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+
+/* Tegels (startscherm en oudermenu): alleen de rusttoestand tonen */
+.tegel .mond-open, .tegel .ogen-blij, .tegel .in-mond, .tegel .op-kop,
+.mini .mond-open, .mini .ogen-blij, .mini .in-mond, .mini .op-kop { display: none; }
+
+/* Gedeelde bewegingen */
+@keyframes huppel { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-28px); } 70% { transform: translateY(0); } 85% { transform: translateY(-6px); } }
+@keyframes wiebel { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } }
+@keyframes wiegen { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes verschijn { from { transform: scale(0); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } to { transform: scale(1); } }
+@keyframes knop-druk { 50% { transform: scale(.9); } }
+
+/* ---------- 1. IJspaleis ---------- */
+.ij-laag { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.ij-vlok {
+  position: absolute; left: 0; top: 0; width: 86px; height: 86px;
+  pointer-events: auto; will-change: transform;
+  filter: drop-shadow(0 3px 4px rgba(90, 130, 180, .25));
+}
+.ij-vlok svg { width: 100%; height: 100%; }
+.ij-podium {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--vo) + 14px);
+  display: flex; justify-content: center; align-items: flex-end; z-index: 3;
+}
+.ij-pop { width: 205px; height: 277px; transform-origin: 50% 100%; }
+.ij-pop svg { width: 100%; height: 100%; overflow: visible; }
+.ij-pop .deel { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: center; transition: opacity .3s, transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.ij-pop .deel.zichtbaar, .tegel .deel { opacity: 1; transform: scale(1); }
+.ij-pop .hint { opacity: .8; transition: opacity .5s; }
+.ij-pop.gebouwd .hint, .tegel .hint, .mini .hint { opacity: 0; }
+.ij-pop.wiebel { animation: wiebel 1s ease 2; }
+.ij-ping { width: 96px; height: 119px; margin-left: -6px; margin-bottom: 4px; transform-origin: 50% 100%; animation: wiegen 2.6s ease-in-out infinite; }
+.ij-ping svg { width: 100%; height: 100%; }
+.ij-ping.huppel { animation: huppel .6s ease; }
+.ij-ping.klap { animation: huppel .5s ease 4; }
+
+/* ---------- 2. Prinsessenkasteel ---------- */
+.pk-wrap {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center;
+  padding: calc(var(--vb) + 14px) 12px calc(var(--vo) + 12px);
+}
+.pk-figuur { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; justify-content: center; }
+.pk-figuur svg { height: 100%; width: auto; max-width: 100%; }
+.pk-figuur.draai { animation: draai 1.4s ease-in-out; }
+@keyframes draai {
+  0% { transform: scaleX(1) translateY(0); }
+  25% { transform: scaleX(-1) translateY(-12px); }
+  50% { transform: scaleX(1) translateY(-18px); }
+  75% { transform: scaleX(-1) translateY(-12px); }
+  100% { transform: scaleX(1) translateY(0); }
+}
+.pk-kast { flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.pk-rij { display: flex; justify-content: center; gap: 10px; }
+.pk-keuze {
+  width: 82px; height: 82px; padding: 6px; border-radius: 22px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 4px 0 rgba(180, 110, 150, .18);
+  border: 4px solid transparent;
+}
+.pk-keuze svg { width: 100%; height: 100%; }
+.pk-keuze.gekozen { border-color: #f0b53a; background: #fff8e2; }
+.pk-keuze:active { transform: scale(.92); }
+
+/* ---------- 3. Zangpodium ---------- */
+.zp-zangers {
+  position: absolute; left: 0; right: 0;
+  display: flex; justify-content: center; align-items: flex-end; gap: 2px;
+  height: 270px;
+}
+.zp-plek { position: relative; width: 124px; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.zp-gloed { position: absolute; left: -20px; right: -20px; top: 0; bottom: -10px; border-radius: 50%; opacity: 0; transition: opacity .6s ease; }
+.zp-gloed.aan { opacity: 1; transition: opacity .15s ease; }
+.zp-zanger { position: relative; width: 124px; height: 186px; transform-origin: 50% 100%; animation: wiegen 3s ease-in-out infinite; }
+.zp-zanger svg { width: 100%; height: 100%; overflow: visible; }
+.zp-zanger .mond-open { display: none; }
+.zp-zanger.zingt .mond-open { display: inline; }
+.zp-zanger.zingt .mond-dicht { display: none; }
+.zp-zanger.huppel { animation: huppel .6s ease; }
+.zp-zanger.wiebel { animation: wiebel .6s ease; }
+.zp-zanger.draaitje { animation: draaitje .6s ease; }
+.zp-zanger.feest { animation: huppel .55s ease 3; }
+@keyframes draaitje { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1) translateY(-10px); } 100% { transform: scaleX(1); } }
+.zp-noot { position: absolute; width: 50px; height: 66px; pointer-events: none; z-index: 6; animation: noot 2s ease-out forwards; }
+.zp-noot svg { width: 100%; height: 100%; }
+@keyframes noot { 0% { transform: translateY(0) scale(.5); opacity: 0; } 15% { opacity: 1; transform: translateY(-10px) scale(1); } 100% { transform: translateY(-130px) rotate(14deg); opacity: 0; } }
+.zp-lied {
+  position: absolute; z-index: 10;
+  top: calc(var(--vb) + 10px); right: 14px;
+  width: 92px; height: 92px; padding: 0; border-radius: 50%; background: transparent;
+  filter: drop-shadow(0 5px 0 rgba(0, 0, 0, .15));
+  animation: zweef 2.6s ease-in-out infinite;
+}
+.zp-lied svg { width: 100%; height: 100%; }
+.zp-knoppen {
+  position: absolute; left: 14px; right: 14px; bottom: calc(var(--vo) + 18px);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+.zp-knop {
+  height: 100px; min-width: 80px; border-radius: 26px; padding: 16px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .14);
+  display: flex; align-items: center; justify-content: center;
+}
+.zp-knop svg { height: 100%; width: auto; }
+.zp-knop.ingedrukt, .hp-knop.ingedrukt { animation: knop-druk .2s ease; }
+
+/* ---------- 4. Knuffelbos ---------- */
+.kb-raster {
+  position: absolute; left: 16px; right: 16px;
+  top: calc(var(--vb) + 112px); bottom: calc(var(--vo) + 18px);
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 420px; margin: 0 auto;
+}
+.kb-kaart { position: relative; padding: 0; background: transparent; perspective: 800px; min-height: 80px; }
+.kb-binnen {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+  transition: transform .5s ease;
+}
+.kb-kaart.open .kb-binnen { transform: rotateY(180deg); }
+.kb-kant {
+  position: absolute; inset: 0; border-radius: 22px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 5px 0 rgba(60, 110, 60, .15);
+}
+.kb-achterkant { background: #a3d6a0; }
+.kb-voorkant { background: #fffaf0; transform: rotateY(180deg); }
+.kb-kant svg { width: 86%; height: 86%; }
+.kb-kaart.paar .kb-voorkant { background: #fff3c9; box-shadow: 0 0 0 5px #ffd877, 0 5px 0 rgba(60, 110, 60, .15); }
+.kb-kaart.paar { animation: huppel .6s ease; }
+
+/* ---------- 5. Vormenland ---------- */
+.vl-schaduw, .vl-vorm { position: absolute; left: 0; top: 0; width: 112px; height: 112px; }
+.vl-schaduw svg, .vl-vorm svg { width: 100%; height: 100%; overflow: visible; }
+.vl-schaduw { opacity: .35; pointer-events: none; transition: opacity .3s; }
+.vl-schaduw.gevuld { opacity: 0; }
+.vl-vorm { z-index: 5; touch-action: none; will-change: transform; filter: drop-shadow(0 5px 3px rgba(0, 0, 0, .12)); }
+.vl-vorm svg { transform-origin: center; }
+.vl-vorm.verschijn svg { animation: verschijn .5s ease; }
+.vl-vorm.opgepakt { z-index: 8; }
+.vl-vorm.opgepakt svg { transform: scale(1.12); filter: drop-shadow(0 12px 8px rgba(0, 0, 0, .14)); }
+.vl-vorm.glijden { transition: transform .38s cubic-bezier(.3, 1.3, .5, 1); }
+.vl-vorm.wiebel svg { animation: wiebel .6s ease; }
+.vl-vorm.geplaatst { filter: none; }
+
+/* ---------- 6. Hondenpark ---------- */
+.hp-veld {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(var(--vo) + 150px);
+  display: flex; justify-content: center; align-items: flex-end; gap: 0;
+  pointer-events: none;
+}
+.hp-meisje { width: 130px; height: 249px; pointer-events: auto; transform-origin: 50% 100%; margin-right: -10px; }
+.hp-hond { width: 236px; height: 248px; pointer-events: auto; transform-origin: 50% 100%; }
+.hp-meisje svg, .hp-hond svg { width: 100%; height: 100%; overflow: visible; }
+.hp-hond .mond-open, .hp-hond .ogen-blij, .hp-hond .in-mond, .hp-hond .op-kop,
+.hp-meisje .mond-open { display: none; }
+.hp-hond.blij .ogen-blij { display: inline; }
+.hp-hond.blij .ogen-open { display: none; }
+.hp-hond.blaft .mond-open { display: inline; }
+.hp-hond.blaft .mond-dicht { display: none; }
+.hp-hond.heeft-bal .bal-mond, .hp-hond.heeft-bot .bot-mond { display: inline; }
+.hp-hond.heeft-bal .mond-dicht, .hp-hond.heeft-bot .mond-dicht { display: none; }
+.hp-hond.heeft-hoed .hoed-kop { display: inline; }
+.hp-hond .staart { transform-box: fill-box; transform-origin: 0% 100%; animation: kwispel 1.2s ease-in-out infinite; }
+.hp-hond.kwispel .staart { animation-duration: .25s; }
+@keyframes kwispel { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(14deg); } }
+.hp-hond .kop { transform-box: fill-box; transform-origin: 50% 90%; }
+.hp-hond.springt { animation: huppel .7s ease; }
+.hp-hond.knabbel .kop { animation: knabbel .3s ease-in-out 6; }
+@keyframes knabbel { 50% { transform: translateY(5px) rotate(2deg); } }
+.hp-hond.schud .kop { animation: wiebel .7s ease 2; }
+.hp-meisje .arm-gooi { transform-box: fill-box; transform-origin: 0% 0%; }
+.hp-meisje.gooit .arm-gooi { animation: gooi .6s ease; }
+.hp-meisje.zwaai .arm-gooi { animation: zwaai .4s ease-in-out 3; }
+@keyframes gooi { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-120deg); } }
+@keyframes zwaai { 0%, 100% { transform: rotate(-100deg); } 50% { transform: rotate(-150deg); } }
+.hp-meisje.lacht .mond-open { display: inline; }
+.hp-meisje.lacht .mond-dicht { display: none; }
+.hp-meisje.huppel { animation: huppel .7s ease; }
+.hp-vliegt { position: absolute; left: 0; top: 0; width: 64px; height: 64px; z-index: 12; pointer-events: none; }
+.hp-vliegt svg { width: 100%; height: 100%; }
+.hp-knoppen {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--vo) + 18px);
+  display: flex; justify-content: center; gap: 18px;
+}
+.hp-knop {
+  width: 104px; height: 104px; padding: 14px; border-radius: 28px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 6px 0 rgba(60, 110, 60, .18);
+}
+.hp-knop svg { width: 100%; height: 100%; }
